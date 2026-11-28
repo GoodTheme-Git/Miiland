@@ -1,7 +1,7 @@
-MiiLand by Craig at The Coloradan Financial
+MiiLand!
 =======================
 Inspired by https://anonymoususer98.github.io/mii-creator/ (Mii Creator by Austin{unicode:star-not-filled}{superscript: 21}, Arian, obj, Timothy, David J., raymond, MilkGalaxy, and AnonymoysYser98.)
-=======================
+
 Idea:
 What if we made a 3d Mii-thing with chatting, video chatting, miis, profiles, a frending system, virtual meetups, virtual houses, virtual places, etc.
 + AERO-design-languige 
