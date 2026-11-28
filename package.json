@@ -1,0 +1,20 @@
+{
+  "name": "miiland",
+  "version": "0.1.0",
+  "description": "A cozy peer-to-peer 3D hangout with avatars, houses and chat. Fan project, not affiliated with Nintendo.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "vendor": "node scripts/vendor.js",
+    "prestart": "npm run vendor"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.170.0",
+    "trystero": "^0.27.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

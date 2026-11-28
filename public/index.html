@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiiLand</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <!-- Title screen -->
+  <section id="screen-title" class="screen active">
+    <div class="sky-bubbles"></div>
+    <h1 class="logo">MiiLand</h1>
+    <div class="menu">
+      <button class="aero-btn" id="btn-start">Start!</button>
+      <button class="aero-btn" data-go="settings">Settings</button>
+      <button class="aero-btn" id="btn-quit">Quit</button>
+    </div>
+  </section>
+
+  <!-- Onboarding -->
+  <section id="screen-setup" class="screen">
+    <header class="aero-bar"><h2>Welcome to MiiLand</h2></header>
+    <form id="setup-form" class="panel">
+      <p class="step-title">Let's start by creating your character</p>
+      <div class="setup-grid">
+        <div class="avatar-preview" id="avatar-preview">
+          <div class="pv-hair"></div>
+          <div class="pv-head"><span class="pv-eye"></span><span class="pv-eye"></span></div>
+          <div class="pv-body"></div>
+        </div>
+        <div class="fields">
+          <label>Nickname <input name="name" maxlength="20" placeholder="Your name" required></label>
+          <label>Shirt <input type="color" name="body" value="#3a9ad9"></label>
+          <label>Skin <input type="color" name="skin" value="#f2d0b0"></label>
+          <label>Hair <input type="color" name="hair" value="#4a3020"></label>
+        </div>
+      </div>
+      <p class="step-title">Pick a style for your MiiHouse</p>
+      <div class="theme-grid" data-theme-picker></div>
+      <p class="note">
+        No sign-up and no passwords. Your character, house and friends are saved on this device only,
+        and you connect straight to other players. Nothing goes through a MiiLand server.
+      </p>
+      <div class="row">
+        <button type="button" class="aero-btn small" data-go="title">Back</button>
+        <button type="submit" class="aero-btn small primary">Go to the Plaza</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Settings -->
+  <section id="screen-settings" class="screen">
+    <header class="aero-bar"><h2>Settings</h2></header>
+    <div class="panel">
+      <p class="step-title">MiiHouse style</p>
+      <div class="theme-grid" data-theme-picker id="settings-themes"></div>
+      <p class="step-title">Character</p>
+      <div class="row">
+        <button class="aero-btn small" id="btn-edit">Edit my character</button>
+        <button class="aero-btn small" id="btn-reset">Reset everything</button>
+      </div>
+      <p class="note">Chat settings and Pikes settings are coming soon.</p>
+      <button class="aero-btn small" data-go="title">Back</button>
+    </div>
+  </section>
+
+  <!-- World -->
+  <section id="screen-plaza" class="screen">
+    <canvas id="world"></canvas>
+    <div id="labels"></div>
+
+    <div class="hud-top aero-glass">
+      <span id="place-name">MiiTown Plaza</span> · <span id="online">1</span> here
+      <span id="net-status" class="net-status" title="Connecting to other players…">●</span>
+    </div>
+    <div class="hud-buttons">
+      <button class="aero-btn small" id="btn-mic" title="Voice chat">🎤 Mic off</button>
+      <button class="aero-btn small" id="btn-people">👥 People</button>
+      <button class="aero-btn small" id="btn-menu">☰ Menu</button>
+    </div>
+    <div id="prompt" class="prompt aero-glass" hidden></div>
+
+    <aside id="people-panel" class="side-panel aero-glass" hidden>
+      <div class="tabs">
+        <button class="tab active" data-tab="here">Here</button>
+        <button class="tab" data-tab="friends">Friends</button>
+      </div>
+      <div id="requests"></div>
+      <ul id="list-here" class="people-list"></ul>
+      <ul id="list-friends" class="people-list" hidden></ul>
+    </aside>
+
+    <div class="chat aero-glass">
+      <div id="chat-log"></div>
+      <form id="chat-form"><input id="chat-input" maxlength="200" placeholder="Press Enter to chat…" autocomplete="off"></form>
+    </div>
+    <div class="hud-help">WASD / arrows to walk · E to interact · Enter to chat</div>
+
+    <div id="miiputer" class="modal" hidden>
+      <div class="window aero-glass">
+        <div class="titlebar">MiiPuter <button class="close" data-close>✕</button></div>
+        <div class="desktop">
+          <div class="app-icon"><div class="icon">💬</div>Pikes</div>
+          <p>The Pikes client will live here.<br>Drop the <code>pikes</code> folder into the project to hook it up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="disclaimer">
+    MiiLand is a fan project. Not affiliated with, endorsed by, or sponsored by Nintendo.
+    "Mii" is a trademark of Nintendo.
+  </footer>
+
+  <div id="audio-sink" hidden></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
