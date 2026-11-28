@@ -1,5 +1,6 @@
 # MiiLand
-
+EXTRACT node_modules.tar.gz into node_modules!
+=
 A cozy 3D hangout: make a character, walk around the plaza, chat with friends. Eventually houses, themes, voice chat, and a MiiPuter running Pikes.
 
 > **Disclaimer:** MiiLand is a non-commercial fan project. It is not affiliated with, endorsed by, or sponsored by Nintendo. "Mii" is a trademark of Nintendo.
